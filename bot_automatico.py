@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import numpy as np
 import pandas as pd
@@ -20,10 +21,13 @@ st.markdown("""
     </style>
     """, unsafe_allow_html=True)
 
-API_KEY = "PKGBTKR5UFADYCUR2QYPXU45MN"
-SECRET_KEY = "HWnrgJW7UxCUEDnEfkEatRiPQPE2yAukjVEWPkFtahcZ"
+API_KEY = os.getenv("APCA_API_KEY_ID")
+SECRET_KEY = os.getenv("APCA_API_SECRET_KEY")
 
 try:
+    if not API_KEY or not SECRET_KEY:
+        st.error("Imposta APCA_API_KEY_ID e APCA_API_SECRET_KEY nelle variabili d'ambiente.")
+        st.stop()
     client = TradingClient(api_key=API_KEY, secret_key=SECRET_KEY, paper=True)
     account = client.get_account()
     saldo_reale = float(account.cash)
