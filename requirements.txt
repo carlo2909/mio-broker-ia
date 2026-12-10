@@ -1,3 +1,6 @@
 pandas
 plotly
 alpaca-py
+numpy
+scikit-learn
+streamlit
